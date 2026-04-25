@@ -7,7 +7,7 @@ export const createPersonRouter = (logger: Logger, personModel: PersonModel): Ro
   const router = Router();
 
   // Get all persons
-  router.get('/', (req: Request, res: Response) => {
+  router.get('/', (_req: Request, res: Response) => {
     const result = personModel.getAll();
     res.json(result);
   });

@@ -4,10 +4,8 @@ import { AppConfig } from '@shared/types';
 
 export class Logger {
   private logPath: string;
-  private config: AppConfig;
 
   constructor(config: AppConfig) {
-    this.config = config;
     this.logPath = config.logPath;
     this.ensureLogDirectory();
   }
@@ -24,7 +22,7 @@ export class Logger {
     return path.join(this.logPath, `app-${dateStr}.log`);
   }
 
-  private formatLog(level: string, message: string, data?: object): string {
+  private formatLog(level: string, message: string, data?: unknown): string {
     const now = new Date();
     const timestamp = now.toISOString();
     const logEntry = {
@@ -36,7 +34,7 @@ export class Logger {
     return JSON.stringify(logEntry, null, 2);
   }
 
-  private writeLog(level: string, message: string, data?: object): void {
+  private writeLog(level: string, message: string, data?: unknown): void {
     const logFileName = this.getLogFileName();
     const logEntry = this.formatLog(level, message, data);
     
@@ -47,22 +45,22 @@ export class Logger {
     }
   }
 
-  public info(message: string, data?: object): void {
+  public info(message: string, data?: unknown): void {
     console.log(`[INFO] ${message}`, data || '');
     this.writeLog('INFO', message, data);
   }
 
-  public error(message: string, data?: object): void {
+  public error(message: string, data?: unknown): void {
     console.error(`[ERROR] ${message}`, data || '');
     this.writeLog('ERROR', message, data);
   }
 
-  public warn(message: string, data?: object): void {
+  public warn(message: string, data?: unknown): void {
     console.warn(`[WARN] ${message}`, data || '');
     this.writeLog('WARN', message, data);
   }
 
-  public debug(message: string, data?: object): void {
+  public debug(message: string, data?: unknown): void {
     console.log(`[DEBUG] ${message}`, data || '');
     this.writeLog('DEBUG', message, data);
   }
