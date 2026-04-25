@@ -62,11 +62,7 @@
             </div>
           </el-header>
           <el-main class="main-content">
-            <router-view v-slot="{ Component }">
-              <transition name="fade" mode="out-in">
-                <component :is="Component" />
-              </transition>
-            </router-view>
+            <router-view :key="route.fullPath" />
           </el-main>
         </el-container>
       </el-container>

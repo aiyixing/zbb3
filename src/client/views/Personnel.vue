@@ -12,7 +12,9 @@
             style="width: 300px"
           >
             <template #append>
-              <el-button :icon="Search" @click="handleSearch" />
+              <el-button @click="handleSearch">
+                <el-icon><Search /></el-icon>
+              </el-button>
             </template>
           </el-input>
         </el-form-item>

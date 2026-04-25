@@ -1,7 +1,7 @@
 <template>
   <div class="dashboard">
     <el-row :gutter="20">
-      <el-col :span="6">
+      <el-col :span="8">
         <el-card class="stat-card">
           <div class="stat-content">
             <div class="stat-icon persons-icon">
@@ -14,33 +14,20 @@
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
+      <el-col :span="8">
         <el-card class="stat-card">
           <div class="stat-content">
             <div class="stat-icon anning-icon">
               <el-icon><OfficeBuilding /></el-icon>
             </div>
             <div class="stat-info">
-              <div class="stat-value">{{ anningPersonsCount }}</div>
-              <div class="stat-label">{{ t('personnel.anningTeam') }}</div>
+              <div class="stat-value">{{ activePersonsCount }}</div>
+              <div class="stat-label">{{ t('personnel.active') }}</div>
             </div>
           </div>
         </el-card>
       </el-col>
-      <el-col :span="6">
-        <el-card class="stat-card">
-          <div class="stat-content">
-            <div class="stat-icon emergency-icon">
-              <el-icon><FirstAidKit /></el-icon>
-            </div>
-            <div class="stat-info">
-              <div class="stat-value">{{ emergencyPersonsCount }}</div>
-              <div class="stat-label">{{ t('personnel.emergencyTeam') }}</div>
-            </div>
-          </div>
-        </el-card>
-      </el-col>
-      <el-col :span="6">
+      <el-col :span="8">
         <el-card class="stat-card">
           <div class="stat-content">
             <div class="stat-icon duty-icon">
@@ -69,13 +56,7 @@
           <el-table :data="recentPersons" style="width: 100%" max-height="300">
             <el-table-column prop="name" :label="t('personnel.name')" width="100" />
             <el-table-column prop="department" :label="t('personnel.department')" width="120" />
-            <el-table-column :label="t('personnel.team')" width="100">
-              <template #default="{ row }">
-                <el-tag :type="row.team === '安宁班' ? 'primary' : 'danger'">
-                  {{ row.team }}
-                </el-tag>
-              </template>
-            </el-table-column>
+            <el-table-column prop="position" :label="t('personnel.position')" width="120" />
             <el-table-column prop="phone" :label="t('personnel.phone')" />
             <el-table-column :label="t('personnel.status')" width="80">
               <template #default="{ row }">
@@ -159,8 +140,7 @@ const currentDate = ref(new Date())
 const currentMonth = computed(() => currentDate.value.getMonth() + 1)
 
 const totalPersons = computed(() => personnelStore.persons.length)
-const anningPersonsCount = computed(() => personnelStore.anningTeamPersons.length)
-const emergencyPersonsCount = computed(() => personnelStore.emergencyTeamPersons.length)
+const activePersonsCount = computed(() => personnelStore.activePersons.length)
 
 const recentPersons = computed(() => {
   return [...personnelStore.persons]
