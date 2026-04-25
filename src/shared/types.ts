@@ -2,7 +2,6 @@ export interface Person {
   id: string;
   name: string;
   department: string;
-  team: '安宁班' | '急诊';
   phone: string;
   email: string;
   position: string;
@@ -13,8 +12,8 @@ export interface Person {
 
 export interface DutyAssignment {
   date: string;
-  team: '安宁班' | '急诊';
-  personIds: string[];
+  team: '安宁' | '急诊';
+  personId: string;
 }
 
 export interface MonthlyDutyTable {

@@ -1,11 +1,22 @@
 import * as path from 'path';
 import * as fs from 'fs';
 import { v4 as uuidv4 } from 'uuid';
-import * as dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import { MonthlyDutyTable, DutyAssignment, ApiResponse } from '@shared/types';
 import { JsonStorage } from '../utils/jsonStorage';
 import { Logger } from '../utils/logger';
 import { configManager } from '../utils/config';
+
+type LegacyDutyAssignment = {
+  date: string;
+  team: string;
+  personIds?: string[];
+  personId?: string;
+};
+
+type LegacyMonthlyDutyTable = Omit<MonthlyDutyTable, 'assignments'> & {
+  assignments: LegacyDutyAssignment[];
+};
 
 export class DutyTableModel {
   private storage: JsonStorage<MonthlyDutyTable>;
@@ -19,10 +30,55 @@ export class DutyTableModel {
     this.storage = new JsonStorage<MonthlyDutyTable>(dutyTablesPath, logger);
   }
 
+  private convertTeamName(team: string): '安宁' | '急诊' {
+    if (team === '安宁班' || team === '安宁') return '安宁';
+    if (team === '急诊班' || team === '急诊') return '急诊';
+    return '安宁';
+  }
+
+  private convertAssignment(legacy: LegacyDutyAssignment | DutyAssignment): DutyAssignment {
+    if (!legacy) {
+      return { date: '', team: '安宁', personId: '' };
+    }
+    const team = this.convertTeamName(legacy.team);
+    let personId = '';
+    if ('personId' in legacy && legacy.personId) {
+      personId = legacy.personId;
+    } else if ('personIds' in legacy && legacy.personIds && legacy.personIds.length > 0) {
+      personId = legacy.personIds[0];
+    }
+    return {
+      date: legacy.date || '',
+      team,
+      personId
+    };
+  }
+
+  private convertTable(legacy: LegacyMonthlyDutyTable | MonthlyDutyTable): MonthlyDutyTable {
+    if (!legacy) {
+      return {
+        id: '',
+        year: 0,
+        month: 0,
+        assignments: [],
+        createdAt: '',
+        updatedAt: ''
+      };
+    }
+    const assignments = Array.isArray(legacy.assignments) 
+      ? legacy.assignments.map(a => this.convertAssignment(a))
+      : [];
+    return {
+      ...legacy,
+      assignments
+    };
+  }
+
   public getAll(): ApiResponse<MonthlyDutyTable[]> {
     try {
       const tables = this.storage.read();
-      return { success: true, data: tables };
+      const converted = tables.map(t => this.convertTable(t as unknown as LegacyMonthlyDutyTable));
+      return { success: true, data: converted };
     } catch (error) {
       this.logger.error('Failed to get all duty tables', error);
       return { success: false, error: 'Failed to get all duty tables' };
@@ -32,7 +88,9 @@ export class DutyTableModel {
   public getByYearMonth(year: number, month: number): ApiResponse<MonthlyDutyTable | null> {
     try {
       const table = this.storage.find(t => t.year === year && t.month === month);
-      return { success: true, data: table || null };
+      if (!table) return { success: true, data: null };
+      const converted = this.convertTable(table as unknown as LegacyMonthlyDutyTable);
+      return { success: true, data: converted };
     } catch (error) {
       this.logger.error(`Failed to get duty table for ${year}-${month}`, error);
       return { success: false, error: 'Failed to get duty table' };
@@ -41,28 +99,26 @@ export class DutyTableModel {
 
   public generateMonthlyTable(year: number, month: number): ApiResponse<MonthlyDutyTable> {
     try {
-      // Check if table already exists
       const existingTable = this.storage.find(t => t.year === year && t.month === month);
       if (existingTable) {
-        return { success: true, data: existingTable };
+        const converted = this.convertTable(existingTable as unknown as LegacyMonthlyDutyTable);
+        return { success: true, data: converted };
       }
 
-      // Create new empty monthly table
       const daysInMonth = dayjs(`${year}-${month}-01`).daysInMonth();
       const assignments: DutyAssignment[] = [];
 
       for (let day = 1; day <= daysInMonth; day++) {
         const date = dayjs(`${year}-${month}-${day}`).format('YYYY-MM-DD');
-        // Add empty assignments for both teams
         assignments.push({
           date,
-          team: '安宁班',
-          personIds: []
+          team: '安宁',
+          personId: ''
         });
         assignments.push({
           date,
           team: '急诊',
-          personIds: []
+          personId: ''
         });
       }
 
@@ -89,25 +145,31 @@ export class DutyTableModel {
     year: number,
     month: number,
     date: string,
-    team: '安宁班' | '急诊',
-    personIds: string[]
+    team: '安宁' | '急诊',
+    personId: string
   ): ApiResponse<MonthlyDutyTable> {
     try {
       const updated = this.storage.update(
         t => t.year === year && t.month === month,
         t => {
           const updatedAssignments = t.assignments.map(assignment => {
-            if (assignment.date === date && assignment.team === team) {
-              return { ...assignment, personIds };
+            const assignmentTeam = this.convertTeamName(assignment.team);
+            if (assignment.date === date && assignmentTeam === team) {
+              return { 
+                date: assignment.date,
+                team: team,
+                personId: personId
+              } as DutyAssignment;
             }
-            return assignment;
+            const converted = this.convertAssignment(assignment as unknown as LegacyDutyAssignment);
+            return converted;
           });
           
           return {
             ...t,
             assignments: updatedAssignments,
             updatedAt: new Date().toISOString()
-          };
+          } as MonthlyDutyTable;
         }
       );
 
@@ -118,7 +180,8 @@ export class DutyTableModel {
       const updatedTable = this.storage.find(t => t.year === year && t.month === month);
       if (updatedTable) {
         this.logger.info(`Updated duty assignment for ${date} - ${team}`);
-        return { success: true, data: updatedTable };
+        const converted = this.convertTable(updatedTable as unknown as LegacyMonthlyDutyTable);
+        return { success: true, data: converted };
       }
 
       return { success: false, error: 'Failed to update duty table' };
@@ -130,7 +193,6 @@ export class DutyTableModel {
 
   public copyFromPreviousMonth(year: number, month: number): ApiResponse<MonthlyDutyTable> {
     try {
-      // Get previous month
       let prevYear = year;
       let prevMonth = month - 1;
       
@@ -139,26 +201,24 @@ export class DutyTableModel {
         prevYear -= 1;
       }
 
-      // Get previous month's table
       const prevTable = this.storage.find(t => t.year === prevYear && t.month === prevMonth);
       if (!prevTable) {
         return { success: false, error: `No duty table found for ${prevYear}-${prevMonth}` };
       }
 
-      // Generate current month's table
+      const prevTableConverted = this.convertTable(prevTable as unknown as LegacyMonthlyDutyTable);
+
       const currentTableResult = this.generateMonthlyTable(year, month);
       if (!currentTableResult.success || !currentTableResult.data) {
         return currentTableResult;
       }
 
-      // Copy assignments (adjusting dates)
       const updated = this.storage.update(
         t => t.id === currentTableResult.data!.id,
         t => {
-          // Create a map of day to assignments from previous month
           const prevAssignmentMap = new Map<string, DutyAssignment[]>();
           
-          for (const assignment of prevTable.assignments) {
+          for (const assignment of prevTableConverted.assignments) {
             const day = assignment.date.split('-')[2];
             if (!prevAssignmentMap.has(day)) {
               prevAssignmentMap.set(day, []);
@@ -166,7 +226,6 @@ export class DutyTableModel {
             prevAssignmentMap.get(day)!.push(assignment);
           }
 
-          // Update current table's assignments
           const updatedAssignments = t.assignments.map(assignment => {
             const day = assignment.date.split('-')[2];
             const prevAssignments = prevAssignmentMap.get(day);
@@ -174,7 +233,7 @@ export class DutyTableModel {
             if (prevAssignments) {
               const matchingPrev = prevAssignments.find(a => a.team === assignment.team);
               if (matchingPrev) {
-                return { ...assignment, personIds: matchingPrev.personIds };
+                return { ...assignment, personId: matchingPrev.personId };
               }
             }
             return assignment;
@@ -195,7 +254,8 @@ export class DutyTableModel {
       const updatedTable = this.storage.find(t => t.id === currentTableResult.data!.id);
       if (updatedTable) {
         this.logger.info(`Copied duty table from ${prevYear}-${prevMonth} to ${year}-${month}`);
-        return { success: true, data: updatedTable };
+        const converted = this.convertTable(updatedTable as unknown as LegacyMonthlyDutyTable);
+        return { success: true, data: converted };
       }
 
       return { success: false, error: 'Failed to retrieve updated table' };
@@ -212,28 +272,25 @@ export class DutyTableModel {
         return { success: true, data: [] };
       }
 
+      const tableConverted = this.convertTable(table as unknown as LegacyMonthlyDutyTable);
       const conflicts: { date: string; conflict: string }[] = [];
 
-      // Group assignments by date
       const dateAssignments = new Map<string, DutyAssignment[]>();
-      for (const assignment of table.assignments) {
+      for (const assignment of tableConverted.assignments) {
         if (!dateAssignments.has(assignment.date)) {
           dateAssignments.set(assignment.date, []);
         }
         dateAssignments.get(assignment.date)!.push(assignment);
       }
 
-      // Check for conflicts
       for (const [date, assignments] of dateAssignments) {
-        const anningPersons = assignments.find(a => a.team === '安宁班')?.personIds || [];
-        const emergencyPersons = assignments.find(a => a.team === '急诊')?.personIds || [];
+        const anningPerson = assignments.find(a => a.team === '安宁')?.personId || '';
+        const emergencyPerson = assignments.find(a => a.team === '急诊')?.personId || '';
 
-        // Check if same person is in both teams
-        const commonPersons = anningPersons.filter(p => emergencyPersons.includes(p));
-        if (commonPersons.length > 0) {
+        if (anningPerson && emergencyPerson && anningPerson === emergencyPerson) {
           conflicts.push({
             date,
-            conflict: `人员 ${commonPersons.join(', ')} 同时出现在两个班组`
+            conflict: `人员同时出现在两个班组`
           });
         }
       }

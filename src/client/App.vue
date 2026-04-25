@@ -62,11 +62,7 @@
             </div>
           </el-header>
           <el-main class="main-content">
-            <router-view v-slot="{ Component }">
-              <transition name="fade" mode="out-in">
-                <component :is="Component" />
-              </transition>
-            </router-view>
+            <router-view :key="route.fullPath" />
           </el-main>
         </el-container>
       </el-container>
@@ -77,7 +73,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useSettingsStore } from './stores/settings'
+import { useSettingsStore } from './stores'
 import { i18n, I18nKey } from '@shared/i18n'
 import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
 import en from 'element-plus/dist/locale/en.mjs'

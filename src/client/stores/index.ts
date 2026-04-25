@@ -3,15 +3,12 @@ import { ref, computed } from 'vue'
 import { AppConfig, Person, MonthlyDutyTable } from '@shared/types'
 
 export const useSettingsStore = defineStore('settings', () => {
-  // State
   const language = ref<'zh-CN' | 'en-US'>('zh-CN')
   const theme = ref<'light' | 'dark'>('light')
   const config = ref<AppConfig | null>(null)
 
-  // Getters
   const isDark = computed(() => theme.value === 'dark')
 
-  // Actions
   const setLanguage = (lang: 'zh-CN' | 'en-US') => {
     language.value = lang
     localStorage.setItem('language', lang)
@@ -47,25 +44,14 @@ export const useSettingsStore = defineStore('settings', () => {
 })
 
 export const usePersonnelStore = defineStore('personnel', () => {
-  // State
   const persons = ref<Person[]>([])
   const loading = ref(false)
   const error = ref<string | null>(null)
 
-  // Getters
   const activePersons = computed(() => {
     return persons.value.filter(p => p.status === 'active')
   })
 
-  const anningTeamPersons = computed(() => {
-    return activePersons.value.filter(p => p.team === '安宁班')
-  })
-
-  const emergencyTeamPersons = computed(() => {
-    return activePersons.value.filter(p => p.team === '急诊')
-  })
-
-  // Actions
   const setPersons = (newPersons: Person[]) => {
     persons.value = newPersons
   }
@@ -113,8 +99,6 @@ export const usePersonnelStore = defineStore('personnel', () => {
     loading,
     error,
     activePersons,
-    anningTeamPersons,
-    emergencyTeamPersons,
     setPersons,
     addPerson,
     updatePerson,
@@ -127,13 +111,11 @@ export const usePersonnelStore = defineStore('personnel', () => {
 })
 
 export const useDutyTableStore = defineStore('dutyTable', () => {
-  // State
   const currentTable = ref<MonthlyDutyTable | null>(null)
   const loading = ref(false)
   const error = ref<string | null>(null)
   const conflicts = ref<{ date: string; conflict: string }[]>([])
 
-  // Actions
   const setCurrentTable = (table: MonthlyDutyTable | null) => {
     currentTable.value = table
   }
@@ -150,12 +132,12 @@ export const useDutyTableStore = defineStore('dutyTable', () => {
     conflicts.value = newConflicts
   }
 
-  const updateAssignment = (date: string, team: '安宁班' | '急诊', personIds: string[]) => {
+  const updateAssignment = (date: string, team: '安宁' | '急诊', personId: string) => {
     if (!currentTable.value) return
 
     const updatedAssignments = currentTable.value.assignments.map(assignment => {
       if (assignment.date === date && assignment.team === team) {
-        return { ...assignment, personIds }
+        return { ...assignment, personId }
       }
       return assignment
     })
@@ -167,7 +149,7 @@ export const useDutyTableStore = defineStore('dutyTable', () => {
     }
   }
 
-  const getAssignment = (date: string, team: '安宁班' | '急诊') => {
+  const getAssignment = (date: string, team: '安宁' | '急诊') => {
     if (!currentTable.value) return null
     return currentTable.value.assignments.find(
       a => a.date === date && a.team === team

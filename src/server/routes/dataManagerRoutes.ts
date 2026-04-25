@@ -7,7 +7,7 @@ export const createDataManagerRouter = (logger: Logger, dataManager: DataManager
   const router = Router();
 
   // Create backup
-  router.post('/backup', (req: Request, res: Response) => {
+  router.post('/backup', (_req: Request, res: Response) => {
     const result = dataManager.backup();
     res.json(result);
   });
@@ -39,13 +39,13 @@ export const createDataManagerRouter = (logger: Logger, dataManager: DataManager
   });
 
   // List all backups
-  router.get('/backups', (req: Request, res: Response) => {
+  router.get('/backups', (_req: Request, res: Response) => {
     const result = dataManager.listBackups();
     res.json(result);
   });
 
   // Export all data
-  router.get('/export', (req: Request, res: Response) => {
+  router.get('/export', (_req: Request, res: Response) => {
     const result = dataManager.exportAllData();
     res.json(result);
   });
@@ -77,7 +77,7 @@ export const createDataManagerRouter = (logger: Logger, dataManager: DataManager
   });
 
   // Get last backup time
-  router.get('/last-backup-time', (req: Request, res: Response) => {
+  router.get('/last-backup-time', (_req: Request, res: Response) => {
     const result = dataManager.getLastBackupTime();
     res.json(result);
   });
