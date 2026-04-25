@@ -1,5 +1,5 @@
-import * as express from 'express';
-import * as cors from 'cors';
+import express, { Request, Response, NextFunction } from 'express';
+import cors from 'cors';
 import * as path from 'path';
 import { configManager } from './utils/config';
 import { createLogger } from './utils/logger';
@@ -15,8 +15,7 @@ configManager.ensureDataDirectory();
 configManager.ensureLogDirectory();
 
 // Initialize dependencies
-const config = configManager.getConfig();
-const logger = createLogger(config);
+const logger = createLogger(configManager.getConfig());
 const personModel = new PersonModel(logger);
 const dutyTableModel = new DutyTableModel(logger);
 const dataManager = new DataManager(logger);
@@ -31,7 +30,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Log middleware
-app.use((req, res, next) => {
+app.use((req: Request, _res: Response, next: NextFunction) => {
   logger.info(`${req.method} ${req.url}`);
   next();
 });
@@ -46,13 +45,13 @@ if (process.env.NODE_ENV === 'production') {
   const clientPath = path.join(__dirname, '../../client');
   app.use(express.static(clientPath));
   
-  app.get('*', (req, res) => {
+  app.get('*', (_req: Request, res: Response) => {
     res.sendFile(path.join(clientPath, 'index.html'));
   });
 }
 
 // Error handling middleware
-app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   logger.error('Unhandled error:', err);
   res.status(500).json({
     success: false,

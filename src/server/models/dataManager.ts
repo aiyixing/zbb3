@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import * as dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import { ApiResponse } from '@shared/types';
 import { Logger } from '../utils/logger';
 import { configManager } from '../utils/config';
@@ -23,11 +23,6 @@ export class DataManager {
         fs.mkdirSync(backupDir, { recursive: true });
       }
 
-      const backupFileName = `backup-${timestamp}.zip`;
-      const backupFilePath = path.join(backupDir, backupFileName);
-
-      // For simplicity, we'll just copy the JSON files
-      // In a real implementation, you might want to use archiver for zip
       const personsPath = path.join(this.dataPath, 'persons.json');
       const dutyTablesPath = path.join(this.dataPath, 'duty-tables.json');
       

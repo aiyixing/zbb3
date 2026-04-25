@@ -7,7 +7,7 @@ export const createDutyTableRouter = (logger: Logger, dutyTableModel: DutyTableM
   const router = Router();
 
   // Get all duty tables
-  router.get('/', (req: Request, res: Response) => {
+  router.get('/', (_req: Request, res: Response) => {
     const result = dutyTableModel.getAll();
     res.json(result);
   });

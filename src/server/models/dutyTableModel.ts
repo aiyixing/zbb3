@@ -1,7 +1,7 @@
 import * as path from 'path';
 import * as fs from 'fs';
 import { v4 as uuidv4 } from 'uuid';
-import * as dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import { MonthlyDutyTable, DutyAssignment, ApiResponse } from '@shared/types';
 import { JsonStorage } from '../utils/jsonStorage';
 import { Logger } from '../utils/logger';
