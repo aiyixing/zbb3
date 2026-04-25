@@ -1,6 +1,5 @@
 <template>
   <div class="duty-table-management">
-    <!-- Header Controls -->
     <el-card class="header-card">
       <el-row :gutter="20" align="middle">
         <el-col :span="12">
@@ -52,7 +51,6 @@
       </el-row>
     </el-card>
 
-    <!-- Conflict Warnings -->
     <el-alert
       v-if="conflicts.length > 0"
       :title="t('dutyTable.conflictWarning')"
@@ -68,7 +66,6 @@
       </ul>
     </el-alert>
 
-    <!-- Duty Table -->
     <el-card class="table-card" v-loading="loading">
       <template #header>
         <div class="card-header">
@@ -93,23 +90,19 @@
       </div>
 
       <div v-else class="duty-calendar">
-        <!-- Weekday Headers -->
         <div class="calendar-weekdays">
           <div v-for="day in weekdays" :key="day" class="weekday-header">
             {{ day }}
           </div>
         </div>
 
-        <!-- Calendar Days -->
         <div class="calendar-days">
-          <!-- Empty cells for days before the first day of month -->
           <div
             v-for="i in firstDayOfMonth"
             :key="'empty-' + i"
             class="calendar-day empty"
           ></div>
 
-          <!-- Actual days -->
           <div
             v-for="day in daysInMonth"
             :key="day"
@@ -125,29 +118,23 @@
             </div>
 
             <div class="day-duties">
-              <!-- Anning Team -->
               <div class="duty-section anning-team">
                 <div class="section-header">
                   <span class="team-name">{{ t('dutyTable.anningTeam') }}</span>
-                  <el-button type="primary" link size="small" @click="editDuty(day, '安宁班')">
+                  <el-button type="primary" link size="small" @click="editDuty(day, '安宁')">
                     <el-icon><Edit /></el-icon>
                   </el-button>
                 </div>
                 <div class="assigned-persons">
-                  <div
-                    v-for="personId in getAssignedPersons(day, '安宁班')"
-                    :key="personId"
-                    class="person-tag"
-                  >
-                    {{ getPersonName(personId) }}
+                  <div v-if="getAssignedPerson(day, '安宁')" class="person-tag">
+                    {{ getPersonName(getAssignedPerson(day, '安宁')!) }}
                   </div>
-                  <div v-if="getAssignedPersons(day, '安宁班').length === 0" class="empty-assignment">
+                  <div v-else class="empty-assignment">
                     点击编辑添加
                   </div>
                 </div>
               </div>
 
-              <!-- Emergency Team -->
               <div class="duty-section emergency-team">
                 <div class="section-header">
                   <span class="team-name">{{ t('dutyTable.emergencyTeam') }}</span>
@@ -156,14 +143,10 @@
                   </el-button>
                 </div>
                 <div class="assigned-persons">
-                  <div
-                    v-for="personId in getAssignedPersons(day, '急诊')"
-                    :key="personId"
-                    class="person-tag"
-                  >
-                    {{ getPersonName(personId) }}
+                  <div v-if="getAssignedPerson(day, '急诊')" class="person-tag">
+                    {{ getPersonName(getAssignedPerson(day, '急诊')!) }}
                   </div>
-                  <div v-if="getAssignedPersons(day, '急诊').length === 0" class="empty-assignment">
+                  <div v-else class="empty-assignment">
                     点击编辑添加
                   </div>
                 </div>
@@ -174,7 +157,6 @@
       </div>
     </el-card>
 
-    <!-- Edit Duty Dialog -->
     <el-dialog
       v-model="editDialogVisible"
       :title="editDialogTitle"
@@ -183,16 +165,16 @@
     >
       <div class="edit-content">
         <div class="available-persons">
-          <h4>可选人员 - {{ currentEditTeam }}</h4>
+          <h4>可选人员</h4>
           <div class="persons-grid">
             <div
               v-for="person in availablePersons"
               :key="person.id"
               class="person-card-select"
               :class="{ selected: isPersonSelected(person.id) }"
-              @click="togglePerson(person.id)"
+              @click="selectPerson(person.id)"
             >
-              <div class="avatar" :class="{ 'anning-team': person.team === '安宁班', 'emergency-team': person.team === '急诊' }">
+              <div class="avatar">
                 {{ person.name.charAt(0) }}
               </div>
               <div class="info">
@@ -204,9 +186,9 @@
           </div>
         </div>
         
-        <div class="selected-summary" v-if="selectedPersons.length > 0">
-          <el-tag v-for="id in selectedPersons" :key="id" closable @close="togglePerson(id)">
-            {{ getPersonName(id) }}
+        <div class="selected-summary" v-if="selectedPerson">
+          <el-tag closable @close="clearSelection">
+            {{ getPersonName(selectedPerson) }}
           </el-tag>
         </div>
       </div>
@@ -243,8 +225,8 @@ const currentMonth = computed(() => parseInt(selectedDate.value.split('-')[1]))
 
 const editDialogVisible = ref(false)
 const currentEditDay = ref(1)
-const currentEditTeam = ref<'安宁班' | '急诊'>('安宁班')
-const selectedPersons = ref<string[]>([])
+const currentEditTeam = ref<'安宁' | '急诊'>('安宁')
+const selectedPerson = ref<string>('')
 
 const conflicts = computed(() => dutyTableStore.conflicts)
 const currentTable = computed(() => dutyTableStore.currentTable)
@@ -282,12 +264,7 @@ const firstDayOfMonth = computed(() => {
 })
 
 const availablePersons = computed(() => {
-  return personnelStore.activePersons.filter(p => {
-    if (currentEditTeam.value === '安宁班') {
-      return p.team === '安宁班'
-    }
-    return p.team === '急诊'
-  })
+  return personnelStore.activePersons
 })
 
 const editDialogTitle = computed(() => {
@@ -309,15 +286,15 @@ const isWeekend = (day: number): boolean => {
   return weekday === 0 || weekday === 6
 }
 
-const getAssignedPersons = (day: number, team: '安宁班' | '急诊'): string[] => {
-  if (!currentTable.value) return []
+const getAssignedPerson = (day: number, team: '安宁' | '急诊'): string | undefined => {
+  if (!currentTable.value) return undefined
   
   const date = dayjs(`${currentYear.value}-${currentMonth.value}-${day}`).format('YYYY-MM-DD')
   const assignment = currentTable.value.assignments.find(
     a => a.date === date && a.team === team
   )
   
-  return assignment?.personIds || []
+  return assignment?.personId || undefined
 }
 
 const getPersonName = (id: string): string => {
@@ -326,16 +303,15 @@ const getPersonName = (id: string): string => {
 }
 
 const isPersonSelected = (id: string): boolean => {
-  return selectedPersons.value.includes(id)
+  return selectedPerson.value === id
 }
 
-const togglePerson = (id: string) => {
-  const index = selectedPersons.value.indexOf(id)
-  if (index === -1) {
-    selectedPersons.value.push(id)
-  } else {
-    selectedPersons.value.splice(index, 1)
-  }
+const selectPerson = (id: string) => {
+  selectedPerson.value = id
+}
+
+const clearSelection = () => {
+  selectedPerson.value = ''
 }
 
 const loadDutyTable = async () => {
@@ -406,7 +382,6 @@ const copyLastMonth = async () => {
       ElMessage.error(result.error || t('common.failed'))
     }
   } catch {
-    // User cancelled
   } finally {
     loading.value = false
   }
@@ -416,9 +391,7 @@ const checkConflicts = async () => {
   const result = await dutyTableApi.checkConflicts(currentYear.value, currentMonth.value)
   if (result.success && result.data) {
     dutyTableStore.setConflicts(result.data)
-    if (result.data.length === 0) {
-      ElMessage.success('未发现排班冲突')
-    } else {
+    if (result.data.length > 0) {
       ElMessage.warning(`发现 ${result.data.length} 个排班冲突`)
     }
   }
@@ -433,10 +406,11 @@ const exportTable = async () => {
   }
 }
 
-const editDuty = (day: number, team: '安宁班' | '急诊') => {
+const editDuty = (day: number, team: '安宁' | '急诊') => {
   currentEditDay.value = day
   currentEditTeam.value = team
-  selectedPersons.value = [...getAssignedPersons(day, team)]
+  const assignedPerson = getAssignedPerson(day, team)
+  selectedPerson.value = assignedPerson || ''
   editDialogVisible.value = true
 }
 
@@ -445,14 +419,12 @@ const saveDuty = async () => {
   try {
     const date = dayjs(`${currentYear.value}-${currentMonth.value}-${currentEditDay.value}`).format('YYYY-MM-DD')
     
-    // Check for conflicts before saving
-    const otherTeam = currentEditTeam.value === '安宁班' ? '急诊' : '安宁班'
-    const otherTeamPersons = getAssignedPersons(currentEditDay.value, otherTeam)
-    const commonPersons = selectedPersons.value.filter(p => otherTeamPersons.includes(p))
+    const otherTeam = currentEditTeam.value === '安宁' ? '急诊' : '安宁'
+    const otherTeamPerson = getAssignedPerson(currentEditDay.value, otherTeam)
     
-    if (commonPersons.length > 0) {
-      const names = commonPersons.map(id => getPersonName(id)).join(', ')
-      ElMessage.warning(`${names} ${t('dutyTable.samePersonWarning')}`)
+    if (selectedPerson.value && otherTeamPerson && selectedPerson.value === otherTeamPerson) {
+      const name = getPersonName(selectedPerson.value)
+      ElMessage.warning(`${name} ${t('dutyTable.samePersonWarning')}`)
       return
     }
     
@@ -461,16 +433,12 @@ const saveDuty = async () => {
       currentMonth.value,
       date,
       currentEditTeam.value,
-      selectedPersons.value
+      selectedPerson.value
     )
     
     if (result.success && result.data) {
       dutyTableStore.setCurrentTable(result.data)
-      ElMessage.success(t('common.success'))
       editDialogVisible.value = false
-      
-      // Recheck conflicts
-      checkConflicts()
     } else {
       ElMessage.error(result.error || t('common.failed'))
     }
@@ -479,7 +447,6 @@ const saveDuty = async () => {
   }
 }
 
-// Watch for date changes
 watch(selectedDate, () => {
   loadDutyTable()
   dutyTableStore.setConflicts([])
@@ -685,7 +652,6 @@ onMounted(() => {
   font-style: italic;
 }
 
-/* Edit Dialog */
 .edit-content {
   max-height: 400px;
   overflow-y: auto;
@@ -734,14 +700,7 @@ onMounted(() => {
   color: white;
   font-weight: bold;
   font-size: 16px;
-}
-
-.person-card-select .avatar.anning-team {
   background: linear-gradient(135deg, #409eff 0%, #67c23a 100%);
-}
-
-.person-card-select .avatar.emergency-team {
-  background: linear-gradient(135deg, #f56c6c 0%, #e6a23c 100%);
 }
 
 .person-card-select .info {

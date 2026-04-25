@@ -4808,3 +4808,478 @@
   "level": "INFO",
   "message": "GET /api/persons"
 }
+{
+  "timestamp": "2026-04-25T03:10:51.973Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:10:51.977Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:10:57.134Z",
+  "level": "INFO",
+  "message": "POST /api/duty-tables/generate/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:10:57.144Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:10:57.145Z",
+  "level": "INFO",
+  "message": "Generated new duty table for 2026-4"
+}
+{
+  "timestamp": "2026-04-25T03:11:01.046Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:12:12.704Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:12:50.635Z",
+  "level": "INFO",
+  "message": "POST /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:12:50.638Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\persons.json"
+}
+{
+  "timestamp": "2026-04-25T03:12:50.639Z",
+  "level": "INFO",
+  "message": "Created new person: aaa"
+}
+{
+  "timestamp": "2026-04-25T03:12:54.674Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:13:02.639Z",
+  "level": "INFO",
+  "message": "POST /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:13:02.643Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\persons.json"
+}
+{
+  "timestamp": "2026-04-25T03:13:02.643Z",
+  "level": "INFO",
+  "message": "Created new person: bbbb"
+}
+{
+  "timestamp": "2026-04-25T03:13:06.449Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:13:16.154Z",
+  "level": "INFO",
+  "message": "POST /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:13:16.158Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\persons.json"
+}
+{
+  "timestamp": "2026-04-25T03:13:16.158Z",
+  "level": "INFO",
+  "message": "Created new person: dddd"
+}
+{
+  "timestamp": "2026-04-25T03:13:19.655Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:13:47.801Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:13:47.812Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:13:48.963Z",
+  "level": "INFO",
+  "message": "GET /api/data/last-backup-time"
+}
+{
+  "timestamp": "2026-04-25T03:13:48.967Z",
+  "level": "INFO",
+  "message": "GET /api/data/backups"
+}
+{
+  "timestamp": "2026-04-25T03:13:50.532Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:13:50.535Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:14:05.940Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-01/%E5%AE%89%E5%AE%81%E7%8F%AD"
+}
+{
+  "timestamp": "2026-04-25T03:14:05.943Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:14:05.944Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-01 - 安宁班"
+}
+{
+  "timestamp": "2026-04-25T03:14:05.964Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/conflicts/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:14:09.805Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:14:34.368Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-01/%E6%80%A5%E8%AF%8A"
+}
+{
+  "timestamp": "2026-04-25T03:14:34.372Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:14:34.373Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-01 - 急诊"
+}
+{
+  "timestamp": "2026-04-25T03:14:34.393Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/conflicts/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:14:38.317Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:14:38.439Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-01/%E6%80%A5%E8%AF%8A"
+}
+{
+  "timestamp": "2026-04-25T03:14:38.442Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:14:38.443Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-01 - 急诊"
+}
+{
+  "timestamp": "2026-04-25T03:14:38.461Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/conflicts/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:14:42.162Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:15:14.177Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-02/%E5%AE%89%E5%AE%81%E7%8F%AD"
+}
+{
+  "timestamp": "2026-04-25T03:15:14.182Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:15:14.183Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-02 - 安宁班"
+}
+{
+  "timestamp": "2026-04-25T03:15:14.204Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/conflicts/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:15:17.984Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:15:18.254Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-02/%E6%80%A5%E8%AF%8A"
+}
+{
+  "timestamp": "2026-04-25T03:15:18.258Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:15:18.259Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-02 - 急诊"
+}
+{
+  "timestamp": "2026-04-25T03:15:18.279Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/conflicts/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:15:22.005Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:15:24.723Z",
+  "level": "INFO",
+  "message": "GET /api/data/backups"
+}
+{
+  "timestamp": "2026-04-25T03:15:24.737Z",
+  "level": "INFO",
+  "message": "GET /api/data/last-backup-time"
+}
+{
+  "timestamp": "2026-04-25T03:15:30.242Z",
+  "level": "INFO",
+  "message": "GET /api/data/export"
+}
+{
+  "timestamp": "2026-04-25T03:15:30.246Z",
+  "level": "INFO",
+  "message": "All data exported successfully to: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\export-all.json"
+}
+{
+  "timestamp": "2026-04-25T03:15:34.095Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:15:36.555Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:15:38.235Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:15:38.238Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:15:48.460Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/5"
+}
+{
+  "timestamp": "2026-04-25T03:15:48.557Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/5"
+}
+{
+  "timestamp": "2026-04-25T03:15:52.168Z",
+  "level": "INFO",
+  "message": "POST /api/duty-tables/generate/2026/5"
+}
+{
+  "timestamp": "2026-04-25T03:15:52.177Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:15:52.178Z",
+  "level": "INFO",
+  "message": "Generated new duty table for 2026-5"
+}
+{
+  "timestamp": "2026-04-25T03:15:55.966Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:15:56.832Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/5/2026-05-01/%E5%AE%89%E5%AE%81%E7%8F%AD"
+}
+{
+  "timestamp": "2026-04-25T03:15:56.837Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:15:56.838Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-05-01 - 安宁班"
+}
+{
+  "timestamp": "2026-04-25T03:15:56.858Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/conflicts/2026/5"
+}
+{
+  "timestamp": "2026-04-25T03:16:00.682Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:26:50.923Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:27:22.535Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:28:39.047Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:28:39.061Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:28:41.536Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:28:41.539Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:28:46.691Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:28:51.028Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:28:51.031Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:28:54.228Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:29:04.054Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:29:27.857Z",
+  "level": "INFO",
+  "message": "GET /api/persons"
+}
+{
+  "timestamp": "2026-04-25T03:29:27.860Z",
+  "level": "INFO",
+  "message": "GET /api/duty-tables/2026/4"
+}
+{
+  "timestamp": "2026-04-25T03:29:48.571Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-01/%E5%AE%89%E5%AE%81"
+}
+{
+  "timestamp": "2026-04-25T03:29:48.574Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:29:48.575Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-01 - 安宁"
+}
+{
+  "timestamp": "2026-04-25T03:29:52.645Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:29:53.571Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-01/%E5%AE%89%E5%AE%81"
+}
+{
+  "timestamp": "2026-04-25T03:29:53.575Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:29:53.576Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-01 - 安宁"
+}
+{
+  "timestamp": "2026-04-25T03:29:57.443Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:30:15.047Z",
+  "level": "INFO",
+  "message": "PUT /api/duty-tables/assignment/2026/4/2026-04-01/%E5%AE%89%E5%AE%81"
+}
+{
+  "timestamp": "2026-04-25T03:30:15.051Z",
+  "level": "INFO",
+  "message": "Successfully wrote to JSON file: C:\\project\\yimia\\thy\\zbb3\\temp\\test-071ae148-844e-4df2-ae71-2de296fee2db\\duty-tables.json"
+}
+{
+  "timestamp": "2026-04-25T03:30:15.052Z",
+  "level": "INFO",
+  "message": "Updated duty assignment for 2026-04-01 - 安宁"
+}
+{
+  "timestamp": "2026-04-25T03:30:19.135Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}
+{
+  "timestamp": "2026-04-25T03:31:00.872Z",
+  "level": "INFO",
+  "message": "Server is running on http://localhost:3001"
+}

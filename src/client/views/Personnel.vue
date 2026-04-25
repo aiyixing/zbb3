@@ -16,13 +16,6 @@
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item :label="t('personnel.team')">
-          <el-select v-model="searchForm.team" :placeholder="t('common.pleaseSelect')" clearable @change="handleSearch">
-            <el-option label="全部" value="" />
-            <el-option :label="t('personnel.anningTeam')" value="安宁班" />
-            <el-option :label="t('personnel.emergencyTeam')" value="急诊" />
-          </el-select>
-        </el-form-item>
         <el-form-item :label="t('personnel.status')">
           <el-select v-model="searchForm.status" :placeholder="t('common.pleaseSelect')" clearable @change="handleSearch">
             <el-option label="全部" value="" />
@@ -56,7 +49,7 @@
         <transition-group name="person-card">
           <div v-for="person in filteredPersons" :key="person.id" class="person-card">
             <el-card :body-style="{ padding: '0' }" class="card-content">
-              <div class="card-header-bar" :class="person.team === '安宁班' ? 'anning-team' : 'emergency-team'">
+              <div class="card-header-bar anning-team">
                 <div class="avatar">
                   {{ person.name.charAt(0) }}
                 </div>
@@ -64,9 +57,9 @@
                   <div class="name">{{ person.name }}</div>
                   <div class="position">{{ person.position }}</div>
                 </div>
-                <div class="team-badge">
-                  <el-tag :type="person.team === '安宁班' ? 'primary' : 'danger'" size="small">
-                    {{ person.team }}
+                <div class="status-badge">
+                  <el-tag :type="person.status === 'active' ? 'success' : 'info'" size="small">
+                    {{ person.status === 'active' ? t('personnel.active') : t('personnel.inactive') }}
                   </el-tag>
                 </div>
               </div>
@@ -83,12 +76,6 @@
                 <div class="info-item">
                   <el-icon><Message /></el-icon>
                   <span>{{ person.email }}</span>
-                </div>
-                <div class="info-item">
-                  <el-icon><CircleCheckFilled /></el-icon>
-                  <el-tag :type="person.status === 'active' ? 'success' : 'info'" size="small">
-                    {{ person.status === 'active' ? t('personnel.active') : t('personnel.inactive') }}
-                  </el-tag>
                 </div>
               </div>
               
@@ -108,7 +95,6 @@
       </div>
     </el-card>
 
-    <!-- Add/Edit Person Dialog -->
     <el-dialog
       v-model="dialogVisible"
       :title="isEdit ? t('personnel.editPerson') : t('personnel.addPerson')"
@@ -127,12 +113,6 @@
         </el-form-item>
         <el-form-item :label="t('personnel.department')" prop="department">
           <el-input v-model="personForm.department" :placeholder="'请输入' + t('personnel.department')" />
-        </el-form-item>
-        <el-form-item :label="t('personnel.team')" prop="team">
-          <el-select v-model="personForm.team" :placeholder="t('common.pleaseSelect')" style="width: 100%">
-            <el-option :label="t('personnel.anningTeam')" value="安宁班" />
-            <el-option :label="t('personnel.emergencyTeam')" value="急诊" />
-          </el-select>
         </el-form-item>
         <el-form-item :label="t('personnel.position')" prop="position">
           <el-input v-model="personForm.position" :placeholder="'请输入' + t('personnel.position')" />
@@ -182,14 +162,12 @@ const personFormRef = ref<FormInstance>()
 
 const searchForm = reactive({
   query: '',
-  team: '',
   status: ''
 })
 
 const personForm = reactive({
   name: '',
   department: '',
-  team: '安宁班' as '安宁班' | '急诊',
   position: '',
   phone: '',
   email: '',
@@ -199,7 +177,6 @@ const personForm = reactive({
 const formRules: FormRules = {
   name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
   department: [{ required: true, message: '请输入部门', trigger: 'blur' }],
-  team: [{ required: true, message: '请选择班组', trigger: 'change' }],
   status: [{ required: true, message: '请选择状态', trigger: 'change' }]
 }
 
@@ -231,10 +208,6 @@ const filteredPersons = computed(() => {
     )
   }
   
-  if (searchForm.team) {
-    persons = persons.filter(p => p.team === searchForm.team)
-  }
-  
   if (searchForm.status) {
     persons = persons.filter(p => p.status === searchForm.status)
   }
@@ -257,7 +230,6 @@ const loadPersons = async () => {
 }
 
 const handleSearch = () => {
-  // Search is handled by computed property
 }
 
 const handleAddPerson = () => {
@@ -266,7 +238,6 @@ const handleAddPerson = () => {
   Object.assign(personForm, {
     name: '',
     department: '',
-    team: '安宁班' as const,
     position: '',
     phone: '',
     email: '',
@@ -281,7 +252,6 @@ const handleEditPerson = (person: Person) => {
   Object.assign(personForm, {
     name: person.name,
     department: person.department,
-    team: person.team,
     position: person.position,
     phone: person.phone,
     email: person.email,
@@ -310,7 +280,6 @@ const handleDeletePerson = async (person: Person) => {
       ElMessage.error(result.error || t('common.failed'))
     }
   } catch {
-    // User cancelled
   }
 }
 
@@ -420,10 +389,6 @@ onMounted(() => {
 
 .anning-team {
   background: linear-gradient(135deg, #409eff 0%, #67c23a 100%);
-}
-
-.emergency-team {
-  background: linear-gradient(135deg, #f56c6c 0%, #e6a23c 100%);
 }
 
 .avatar {

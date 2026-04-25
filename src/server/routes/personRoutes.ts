@@ -66,18 +66,9 @@ export const createPersonRouter = (logger: Logger, personModel: PersonModel): Ro
     res.json(result);
   });
 
-  // Get persons by team
-  router.get('/team/:team', (req: Request, res: Response) => {
-    const { team } = req.params;
-    if (team !== '安宁班' && team !== '急诊') {
-      const response: ApiResponse<Person[]> = {
-        success: false,
-        error: '无效的班组名称'
-      };
-      res.json(response);
-      return;
-    }
-    const result = personModel.getByTeam(team);
+  // Get active persons
+  router.get('/active', (_req: Request, res: Response) => {
+    const result = personModel.getActive();
     res.json(result);
   });
 

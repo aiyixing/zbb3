@@ -41,28 +41,25 @@ export class DutyTableModel {
 
   public generateMonthlyTable(year: number, month: number): ApiResponse<MonthlyDutyTable> {
     try {
-      // Check if table already exists
       const existingTable = this.storage.find(t => t.year === year && t.month === month);
       if (existingTable) {
         return { success: true, data: existingTable };
       }
 
-      // Create new empty monthly table
       const daysInMonth = dayjs(`${year}-${month}-01`).daysInMonth();
       const assignments: DutyAssignment[] = [];
 
       for (let day = 1; day <= daysInMonth; day++) {
         const date = dayjs(`${year}-${month}-${day}`).format('YYYY-MM-DD');
-        // Add empty assignments for both teams
         assignments.push({
           date,
-          team: '安宁班',
-          personIds: []
+          team: '安宁',
+          personId: ''
         });
         assignments.push({
           date,
           team: '急诊',
-          personIds: []
+          personId: ''
         });
       }
 
@@ -89,8 +86,8 @@ export class DutyTableModel {
     year: number,
     month: number,
     date: string,
-    team: '安宁班' | '急诊',
-    personIds: string[]
+    team: '安宁' | '急诊',
+    personId: string
   ): ApiResponse<MonthlyDutyTable> {
     try {
       const updated = this.storage.update(
@@ -98,7 +95,7 @@ export class DutyTableModel {
         t => {
           const updatedAssignments = t.assignments.map(assignment => {
             if (assignment.date === date && assignment.team === team) {
-              return { ...assignment, personIds };
+              return { ...assignment, personId };
             }
             return assignment;
           });
@@ -130,7 +127,6 @@ export class DutyTableModel {
 
   public copyFromPreviousMonth(year: number, month: number): ApiResponse<MonthlyDutyTable> {
     try {
-      // Get previous month
       let prevYear = year;
       let prevMonth = month - 1;
       
@@ -139,23 +135,19 @@ export class DutyTableModel {
         prevYear -= 1;
       }
 
-      // Get previous month's table
       const prevTable = this.storage.find(t => t.year === prevYear && t.month === prevMonth);
       if (!prevTable) {
         return { success: false, error: `No duty table found for ${prevYear}-${prevMonth}` };
       }
 
-      // Generate current month's table
       const currentTableResult = this.generateMonthlyTable(year, month);
       if (!currentTableResult.success || !currentTableResult.data) {
         return currentTableResult;
       }
 
-      // Copy assignments (adjusting dates)
       const updated = this.storage.update(
         t => t.id === currentTableResult.data!.id,
         t => {
-          // Create a map of day to assignments from previous month
           const prevAssignmentMap = new Map<string, DutyAssignment[]>();
           
           for (const assignment of prevTable.assignments) {
@@ -166,7 +158,6 @@ export class DutyTableModel {
             prevAssignmentMap.get(day)!.push(assignment);
           }
 
-          // Update current table's assignments
           const updatedAssignments = t.assignments.map(assignment => {
             const day = assignment.date.split('-')[2];
             const prevAssignments = prevAssignmentMap.get(day);
@@ -174,7 +165,7 @@ export class DutyTableModel {
             if (prevAssignments) {
               const matchingPrev = prevAssignments.find(a => a.team === assignment.team);
               if (matchingPrev) {
-                return { ...assignment, personIds: matchingPrev.personIds };
+                return { ...assignment, personId: matchingPrev.personId };
               }
             }
             return assignment;
@@ -214,7 +205,6 @@ export class DutyTableModel {
 
       const conflicts: { date: string; conflict: string }[] = [];
 
-      // Group assignments by date
       const dateAssignments = new Map<string, DutyAssignment[]>();
       for (const assignment of table.assignments) {
         if (!dateAssignments.has(assignment.date)) {
@@ -223,17 +213,14 @@ export class DutyTableModel {
         dateAssignments.get(assignment.date)!.push(assignment);
       }
 
-      // Check for conflicts
       for (const [date, assignments] of dateAssignments) {
-        const anningPersons = assignments.find(a => a.team === '安宁班')?.personIds || [];
-        const emergencyPersons = assignments.find(a => a.team === '急诊')?.personIds || [];
+        const anningPerson = assignments.find(a => a.team === '安宁')?.personId || '';
+        const emergencyPerson = assignments.find(a => a.team === '急诊')?.personId || '';
 
-        // Check if same person is in both teams
-        const commonPersons = anningPersons.filter(p => emergencyPersons.includes(p));
-        if (commonPersons.length > 0) {
+        if (anningPerson && emergencyPerson && anningPerson === emergencyPerson) {
           conflicts.push({
             date,
-            conflict: `人员 ${commonPersons.join(', ')} 同时出现在两个班组`
+            conflict: `人员同时出现在两个班组`
           });
         }
       }

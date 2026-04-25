@@ -116,13 +116,13 @@ export class PersonModel {
     }
   }
 
-  public getByTeam(team: '安宁班' | '急诊'): ApiResponse<Person[]> {
+  public getActive(): ApiResponse<Person[]> {
     try {
-      const persons = this.storage.filter(p => p.team === team);
+      const persons = this.storage.filter(p => p.status === 'active');
       return { success: true, data: persons };
     } catch (error) {
-      this.logger.error(`Failed to get persons by team: ${team}`, error);
-      return { success: false, error: 'Failed to get persons by team' };
+      this.logger.error('Failed to get active persons', error);
+      return { success: false, error: 'Failed to get active persons' };
     }
   }
 }

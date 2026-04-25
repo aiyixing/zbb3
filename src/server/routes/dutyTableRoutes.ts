@@ -6,33 +6,29 @@ import { Logger } from '../utils/logger';
 export const createDutyTableRouter = (logger: Logger, dutyTableModel: DutyTableModel): Router => {
   const router = Router();
 
-  // Get all duty tables
   router.get('/', (_req: Request, res: Response) => {
     const result = dutyTableModel.getAll();
     res.json(result);
   });
 
-  // Get duty table by year and month
   router.get('/:year/:month', (req: Request, res: Response) => {
     const { year, month } = req.params;
     const result = dutyTableModel.getByYearMonth(parseInt(year), parseInt(month));
     res.json(result);
   });
 
-  // Generate monthly duty table
   router.post('/generate/:year/:month', (req: Request, res: Response) => {
     const { year, month } = req.params;
     const result = dutyTableModel.generateMonthlyTable(parseInt(year), parseInt(month));
     res.json(result);
   });
 
-  // Update duty assignment
   router.put('/assignment/:year/:month/:date/:team', (req: Request, res: Response) => {
     try {
       const { year, month, date, team } = req.params;
-      const { personIds } = req.body;
+      const { personId } = req.body;
       
-      if (team !== '安宁班' && team !== '急诊') {
+      if (team !== '安宁' && team !== '急诊') {
         const response: ApiResponse<MonthlyDutyTable> = {
           success: false,
           error: '无效的班组名称'
@@ -45,8 +41,8 @@ export const createDutyTableRouter = (logger: Logger, dutyTableModel: DutyTableM
         parseInt(year),
         parseInt(month),
         date,
-        team,
-        personIds
+        team as '安宁' | '急诊',
+        personId || ''
       );
       res.json(result);
     } catch (error) {
@@ -59,28 +55,24 @@ export const createDutyTableRouter = (logger: Logger, dutyTableModel: DutyTableM
     }
   });
 
-  // Copy from previous month
   router.post('/copy/:year/:month', (req: Request, res: Response) => {
     const { year, month } = req.params;
     const result = dutyTableModel.copyFromPreviousMonth(parseInt(year), parseInt(month));
     res.json(result);
   });
 
-  // Check conflicts
   router.get('/conflicts/:year/:month', (req: Request, res: Response) => {
     const { year, month } = req.params;
     const result = dutyTableModel.checkConflicts(parseInt(year), parseInt(month));
     res.json(result);
   });
 
-  // Export to JSON
   router.get('/export/:year/:month', (req: Request, res: Response) => {
     const { year, month } = req.params;
     const result = dutyTableModel.exportToJson(parseInt(year), parseInt(month));
     res.json(result);
   });
 
-  // Delete duty table
   router.delete('/:year/:month', (req: Request, res: Response) => {
     const { year, month } = req.params;
     const result = dutyTableModel.deleteTable(parseInt(year), parseInt(month));
