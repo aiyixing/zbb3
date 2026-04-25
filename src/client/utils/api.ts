@@ -2,7 +2,6 @@ import { Person, MonthlyDutyTable, ApiResponse } from '@shared/types'
 
 const API_BASE_URL = '/api'
 
-// Helper function to handle API responses
 async function handleResponse<T>(response: Response): Promise<ApiResponse<T>> {
   try {
     const data = await response.json()
@@ -15,7 +14,6 @@ async function handleResponse<T>(response: Response): Promise<ApiResponse<T>> {
   }
 }
 
-// Personnel API
 export const personnelApi = {
   async getAll(): Promise<ApiResponse<Person[]>> {
     const response = await fetch(`${API_BASE_URL}/persons`)
@@ -61,13 +59,12 @@ export const personnelApi = {
     return handleResponse<Person[]>(response)
   },
 
-  async getByTeam(team: '安宁班' | '急诊'): Promise<ApiResponse<Person[]>> {
-    const response = await fetch(`${API_BASE_URL}/persons/team/${encodeURIComponent(team)}`)
+  async getActive(): Promise<ApiResponse<Person[]>> {
+    const response = await fetch(`${API_BASE_URL}/persons/active`)
     return handleResponse<Person[]>(response)
   }
 }
 
-// Duty Table API
 export const dutyTableApi = {
   async getAll(): Promise<ApiResponse<MonthlyDutyTable[]>> {
     const response = await fetch(`${API_BASE_URL}/duty-tables`)
@@ -90,15 +87,15 @@ export const dutyTableApi = {
     year: number,
     month: number,
     date: string,
-    team: '安宁班' | '急诊',
-    personIds: string[]
+    team: '安宁' | '急诊',
+    personId: string
   ): Promise<ApiResponse<MonthlyDutyTable>> {
     const response = await fetch(`${API_BASE_URL}/duty-tables/assignment/${year}/${month}/${date}/${team}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ personIds })
+      body: JSON.stringify({ personId })
     })
     return handleResponse<MonthlyDutyTable>(response)
   },
@@ -128,7 +125,6 @@ export const dutyTableApi = {
   }
 }
 
-// Data Management API
 export const dataManagerApi = {
   async backup(): Promise<ApiResponse<string>> {
     const response = await fetch(`${API_BASE_URL}/data/backup`, {

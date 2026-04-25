@@ -36,6 +36,8 @@ export class JsonStorage<T> {
 
   public write(data: T[]): void {
     try {
+      // Ensure file exists before writing
+      this.ensureFileExists();
       const content = JSON.stringify(data, null, 2);
       fs.writeFileSync(this.filePath, content, 'utf-8');
       this.logger.info(`Successfully wrote to JSON file: ${this.filePath}`);
